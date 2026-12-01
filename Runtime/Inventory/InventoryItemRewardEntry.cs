@@ -17,9 +17,6 @@ namespace Com.Krackhet.Runtime.Inventory
         [SerializeField]
         private string _label;
 
-        [SerializeField]
-        private bool _showRewardPopup;
-
         public ItemDefinition Item => _item;
 
         public int Amount => _amount;
