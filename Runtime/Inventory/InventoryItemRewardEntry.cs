@@ -32,5 +32,12 @@ namespace Com.Krackhet.Runtime.Inventory
                 return _amount.ToString();
             }
         }
+
+        public void Grant<T>(T inventory) where T : InventoryBase
+        {
+            if (inventory == null) return;
+            var inventoryItem = inventory.GetItemByDefinition(_item);
+            inventory.Add(inventoryItem, _amount);
+        }
     }
 }
