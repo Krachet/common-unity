@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -8,7 +9,7 @@ namespace Com.Krackhet.Runtime.Inventory
     /// Base config for every inventory item. Concrete items add their own behaviour.
     /// ItemStartingAmount seeds a new inventory; ItemMaxAmount of 0 means unlimited.
     /// </summary>
-    public abstract class ItemDefinition : ScriptableObject
+    public abstract class ItemDefinition : ScriptableObject, IEquatable<ItemDefinition>
     {
         #region Interfaces & Properties
         public string ItemId => _itemId;
@@ -159,6 +160,12 @@ namespace Com.Krackhet.Runtime.Inventory
                     this
                 );
             }
+        }
+
+        public bool Equals(ItemDefinition other)
+        {
+            if (other == null) return false;
+            return this.ItemId == other.ItemId;
         }
 #endif
         #endregion
