@@ -1,29 +1,9 @@
-using System;
 using System.Collections.Generic;
 using Com.Krackhet.Runtime.Inventory;
 using UnityEngine;
 
 namespace Com.Krackhet.Unique.Achievements
 {
-    /// <summary>One item of an <see cref="InventoryItemsAchievementReward"/>: a definition and the positive amount to add.</summary>
-    [Serializable]
-    public sealed class InventoryItemRewardEntry
-    {
-        [SerializeField] private ItemDefinition _item;
-        [Min(1)] [SerializeField] private int _amount = 1;
-        public ItemDefinition Item => _item;
-        public int Amount => _amount;
-
-        /// <summary>Used by Unity/inspector serialization so new list elements get the field defaults.</summary>
-        public InventoryItemRewardEntry() { }
-
-        public InventoryItemRewardEntry(ItemDefinition item, int amount)
-        {
-            _item = item;
-            _amount = amount;
-        }
-    }
-
     /// <summary>
     /// Adds a list of inventory items on claim. Every entry is checked against the inventory before any amount is
     /// added, so predictable failures (missing item, already at max amount, ...) never produce a partial grant.

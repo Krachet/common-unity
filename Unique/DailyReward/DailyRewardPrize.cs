@@ -1,5 +1,6 @@
 using System;
 using Com.Krackhet.Runtime.Inventory;
+using Com.Krackhet.Unique.Achievements;
 using UnityEngine;
 
 namespace Com.Krackhet.Unique.DailyReward
@@ -13,13 +14,15 @@ namespace Com.Krackhet.Unique.DailyReward
     public abstract class DailyRewardPrize
     {
         #region Interfaces & Properties
-        public ItemDefinition Item => _item;
+        public InventoryItemRewardEntry ItemRewardEntry => _item;
 
-        public int Amount => _amount;
+        public ItemDefinition Item => _item.Item;
 
-        public string Label => string.IsNullOrEmpty(_label) ? $"{_amount}" : _label;
+        public int Amount => _item.Amount;
 
-        public virtual bool IsValid => _item != null && _amount > 0;
+        public string Label => _item.Label;
+
+        public virtual bool IsValid => _item != null && _item.Amount > 0;
         #endregion
 
         #region Serialized Fields
@@ -27,20 +30,7 @@ namespace Com.Krackhet.Unique.DailyReward
         [Tooltip("Inventory item granted when this day is claimed.")]
 #endif
         [SerializeField]
-        protected ItemDefinition _item;
-
-#if UNITY_EDITOR
-        [Tooltip("Amount of the item granted.")]
-#endif
-        [Min(1)]
-        [SerializeField]
-        protected int _amount = 1;
-
-#if UNITY_EDITOR
-        [Tooltip("Optional label. Defaults to the amount when empty.")]
-#endif
-        [SerializeField]
-        protected string _label;
+        protected InventoryItemRewardEntry _item;
         #endregion
     }
 }
