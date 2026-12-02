@@ -160,6 +160,35 @@ namespace Com.Krackhet.Runtime.Inventory
             return EnsureInitialized() && Inventory.Remove(item, amount);
         }
 
+        /// <summary>
+        /// Adds one reward entry to the inventory. Returns false, without throwing, when the
+        /// entry, its definition or its runtime item is missing, or the inventory rejects the add.
+        /// </summary>
+        public virtual bool Grant(InventoryItemRewardEntry reward)
+        {
+            if (reward == null || reward.Item == null)
+            {
+                Debug.LogWarning($"{LogTag} Grant ignored: reward or its item definition is null.", this);
+                return false;
+            }
+
+            InventoryItem item = GetItemByDefinition(reward.Item);
+            if (item == null)
+            {
+                if (IsInitialized)
+                {
+                    Debug.LogWarning(
+                        $"{LogTag} Grant ignored: '{reward.Item.name}' is not in the inventory catalog.",
+                        this
+                    );
+                }
+
+                return false;
+            }
+
+            return Add(item, reward.Amount);
+        }
+
         public void SaveInventory()
         {
             if (!IsInitialized)

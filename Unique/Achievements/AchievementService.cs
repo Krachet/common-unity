@@ -200,7 +200,7 @@ namespace Com.Krackhet.Unique.Achievements
         /// is not crash-atomic: a crash between them keeps the rewards but loses the claimed state, making the
         /// achievement claimable again after restart.</para>
         /// </summary>
-        public bool TryClaim(string id, IAchievementRewardContext context, out string error)
+        public bool TryClaim(string id, IAchievementRewardGrantContext context, out string error)
         {
             if (!ValidateClaim(id, out var definition, out var state, out error)) return FailClaim(id, error);
             if (context == null) return FailClaim(id, error = "No reward context.");

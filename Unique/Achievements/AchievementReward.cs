@@ -1,17 +1,14 @@
-using Com.Krackhet.Runtime.Inventory;
 using UnityEngine;
 
 namespace Com.Krackhet.Unique.Achievements
 {
     /// <summary>
     /// Runtime services a reward may grant into. Supplied by the game when an achievement is claimed so the shared
-    /// achievement layer never reaches into game singletons.
+    /// achievement layer never reaches into game singletons. Games extend it with the services their own concrete
+    /// rewards need; rewards cast the context to that game-specific interface.
     /// </summary>
-    public interface IAchievementRewardContext
+    public interface IAchievementRewardGrantContext
     {
-        /// <summary>Initialized runtime inventory, or null while it is unavailable (claims then fail and stay claimable).</summary>
-        InventoryBase Inventory { get; }
-
         /// <summary>
         /// Requests persistence of the state changed by granted rewards. Called once per applied claim, before the
         /// claimed flag is saved. Return false with an error when the save could not be requested (e.g. no save system).
@@ -41,13 +38,13 @@ namespace Com.Krackhet.Unique.Achievements
         }
 
         /// <summary>Side-effect-free check that <see cref="Grant"/> will fully succeed in <paramref name="context"/>.</summary>
-        protected abstract bool CanGrant(IAchievementRewardContext context, out string error);
+        protected abstract bool CanGrant(IAchievementRewardGrantContext context, out string error);
 
         /// <summary>Grants the reward. Only called after <see cref="CanGrant"/> returned true for every reward of the claim.</summary>
-        protected abstract bool Grant(IAchievementRewardContext context, out string error);
+        protected abstract bool Grant(IAchievementRewardGrantContext context, out string error);
 
         internal bool ValidateConfiguration(out string error) => Validate(out error);
-        internal bool CanGrantTo(IAchievementRewardContext context, out string error) => CanGrant(context, out error);
-        internal bool GrantTo(IAchievementRewardContext context, out string error) => Grant(context, out error);
+        internal bool CanGrantTo(IAchievementRewardGrantContext context, out string error) => CanGrant(context, out error);
+        internal bool GrantTo(IAchievementRewardGrantContext context, out string error) => Grant(context, out error);
     }
 }
