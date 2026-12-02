@@ -131,6 +131,12 @@ namespace Com.Krackhet.Runtime.Inventory
             resultAmount -= amount;
             return true;
         }
+
+        public bool Equals(ItemDefinition other)
+        {
+            if (other == null) return false;
+            return this.ItemId == other.ItemId;
+        }
         #endregion
 
         #region Editor Code
@@ -160,12 +166,6 @@ namespace Com.Krackhet.Runtime.Inventory
                     this
                 );
             }
-        }
-
-        public bool Equals(ItemDefinition other)
-        {
-            if (other == null) return false;
-            return this.ItemId == other.ItemId;
         }
 #endif
         #endregion
